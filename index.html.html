@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rätsel</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .lines {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .line {
+      width: 40px;
+      height: 4px;
+      background: white;
+    }
+
+    input {
+      background: black;
+      border: 1px solid white;
+      color: white;
+      font-size: 20px;
+      text-align: center;
+      padding: 8px;
+      width: 140px;
+      letter-spacing: 6px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lines">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+
+    <input id="answer" type="text" maxlength="5" placeholder="_____" />
+    <br />
+    <button onclick="checkWord()">OK</button>
+  </div>
+
+  <script>
+    const solution = "APPLE"; // richtiges Wort (5-stellig)
+
+    function checkWord() {
+      const input = document.getElementById("answer").value.toUpperCase();
+
+      if (input.length !== 5) {
+        alert("Bitte ein 5-stelliges Wort eingeben.");
+        return;
+      }
+
+      if (input === solution) {
+        alert("🎉 Richtig! Du hast das Rätsel gelöst.");
+      } else {
+        alert("❌ Falsch. Versuch es nochmal.");
+      }
+    }
+  </script>
+</body>
+</html>
